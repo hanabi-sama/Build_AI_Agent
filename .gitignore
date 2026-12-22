@@ -1,0 +1,5 @@
+.env
+history.json
+history.bak
+.venv/
+__pycache__/
