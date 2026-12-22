@@ -6,7 +6,7 @@ from pathlib import Path
 HISTORY_FILE = Path(__file__).with_name("history.json")
 DEFAULT_MODELS = {"claude": "claude-sonnet-5-6", "openai": "gpt-6.1-sol"}
 KEY_NAMES = {"claude": "ANTHROPIC_API_KEY", "openai": "OPENAI_API_KEY"}
-MAX_MESSAGES = 40  # chỉ gửi các tin nhắn gần nhất để tiết kiệm chi phí
+MAX_MESSAGES = 40  # chỉ gửi các tin nhắn gần nhất để tiết kiệm
 
 
 class Agent:
@@ -67,7 +67,7 @@ class Agent:
                 if event.type == "response.output_text.delta":
                     yield event.delta
                 elif event.type in ("error", "response.failed"):
-                    raise RuntimeError("OpenAI không tạo được câu trả lời")
+                    raise RuntimeError(f"{self.provider} không tạo được câu trả lời")
 
     def chat(self, user_text: str):
         """Trả về từng đoạn chữ; chỉ lưu lịch sử khi trả lời xong."""
